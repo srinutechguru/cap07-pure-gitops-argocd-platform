@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: srinutechguru-cap07
+  namespace: argocd
+spec:
+  description: Pure GitOps project for SrinuTechGuru Cap07 (zero Jenkins)
+  sourceRepos:
+    - https://github.com/srinutechguru/cap07-pure-gitops-argocd-platform.git
+  destinations:
+    - namespace: "cap07-*"
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
