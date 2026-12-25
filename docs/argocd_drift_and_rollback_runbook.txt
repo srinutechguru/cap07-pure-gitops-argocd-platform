@@ -1,0 +1,24 @@
+================================================================================
+cap07-pure-gitops-argocd-platform — DRIFT REMEDIATION & ROLLBACK RUNBOOK
+================================================================================
+
+1. Live Drift Detection Demo (selfHeal: true)
+   # Manually scale cap07-dev to 5 replicas (unauthorized drift)
+   kubectl scale deployment gitops-web -n cap07-dev --replicas=5
+   # Watch ArgoCD detect drift and revert back to 1 replica automatically
+   kubectl get deployment gitops-web -n cap07-dev -w
+
+2. Force Hard Refresh (Clear ArgoCD Git Cache)
+   kubectl annotate application cap07-dev -n argocd \
+     argocd.argoproj.io/refresh=hard --overwrite
+
+3. Pure GitOps Promotion via Pull Request
+   ./scripts/promote.sh qa 1.27-alpine
+   git commit -am "chore(promote): promote cap07 qa to 1.27-alpine"
+   # Open PR -> merge to main -> ArgoCD auto-syncs cap07-qa
+
+4. Instant Rollback via git revert
+   git log --oneline -n 5
+   git revert <BAD_COMMIT_SHA> --no-edit
+   git push origin main
+   # ArgoCD reconciles the reverted state across affected namespaces automatically.
