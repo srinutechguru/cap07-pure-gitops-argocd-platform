@@ -1,0 +1,23 @@
+================================================================================
+cap07-pure-gitops-argocd-platform — METHOD 2: AWS EKS RUNBOOK
+================================================================================
+
+1. Update kubeconfig for Your EKS Cluster
+   aws eks update-kubeconfig --region ap-south-1 --name srinutechguru-eks
+
+2. Deploy ArgoCD (Helm 7.6.8) via Terraform
+   cd terraform/method2-aws-eks
+   terraform init
+   terraform validate
+   terraform plan
+   terraform apply -auto-approve
+
+3. Apply AppProject & ApplicationSet
+   kubectl apply -f ../../argocd/app-project.yaml
+   kubectl apply -f ../../argocd/applicationset.yaml
+   kubectl get hpa,pdb,ingress -n cap07-prod
+
+4. Cleanup
+   kubectl delete -f ../../argocd/applicationset.yaml
+   kubectl delete -f ../../argocd/app-project.yaml
+   terraform destroy -auto-approve
