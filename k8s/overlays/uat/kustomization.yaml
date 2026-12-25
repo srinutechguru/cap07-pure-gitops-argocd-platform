@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: cap07-uat
+resources:
+  - ../../base
+labels:
+  - includeSelectors: false
+    includeTemplates: true
+    pairs:
+      env: uat
+replicas:
+  - name: gitops-web
+    count: 2

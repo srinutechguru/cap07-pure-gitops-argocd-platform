@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cap07-web-config
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <title>SrinuTechGuru - Cap07 Pure GitOps</title>
+    </head>
+    <body>
+      <h1>SrinuTechGuru Pure GitOps Platform (Cap07)</h1>
+      <p>Deployed declaratively from GitHub via ArgoCD ApplicationSet (zero Jenkins).</p>
+    </body>
+    </html>
