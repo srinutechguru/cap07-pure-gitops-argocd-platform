@@ -1,0 +1,44 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cap07-pure-gitops-envs
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+            namespace: cap07-dev
+          - env: qa
+            namespace: cap07-qa
+          - env: perf
+            namespace: cap07-perf
+          - env: uat
+            namespace: cap07-uat
+          - env: pre-prod
+            namespace: cap07-pre-prod
+          - env: prod
+            namespace: cap07-prod
+  template:
+    metadata:
+      name: "cap07-{{env}}"
+      labels:
+        app: cap07-pure-gitops-argocd-platform
+        env: "{{env}}"
+    spec:
+      project: srinutechguru-cap07
+      source:
+        repoURL: "https://github.com/srinutechguru/cap07-pure-gitops-argocd-platform.git"
+        targetRevision: main
+        path: "k8s/overlays/{{env}}"
+      destination:
+        server: "https://kubernetes.default.svc"
+        namespace: "{{namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ApplyOutOfSyncOnly=true
+          - ServerSideApply=true
