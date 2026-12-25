@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: cap07-pre-prod
+resources:
+  - ../../base
+  - pdb.yaml
+labels:
+  - includeSelectors: false
+    includeTemplates: true
+    pairs:
+      env: pre-prod
+replicas:
+  - name: gitops-web
+    count: 2
